@@ -83,9 +83,9 @@ vim.o.scrolloff = 10
 vim.o.confirm = true
 
 -- default tab width in spaces
-vim.opt.tabstop = 4
-vim.opt.shiftwidth = 4
-vim.opt.expandtab = false
+vim.opt.tabstop = 2
+vim.opt.shiftwidth = 2
+vim.opt.expandtab = true
 
 -- Set relative number
 -- vim.o.relativenumber = true
