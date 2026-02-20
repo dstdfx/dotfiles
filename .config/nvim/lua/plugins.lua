@@ -6,19 +6,6 @@ require('lazy').setup({
     'NMAC427/guess-indent.nvim',
   },
 
-  { -- Adds git related signs to the gutter, as well as utilities for managing changes
-    'lewis6991/gitsigns.nvim',
-    opts = {
-      signs = {
-        add = { text = '+' },
-        change = { text = '~' },
-        delete = { text = '_' },
-        topdelete = { text = '‾' },
-        changedelete = { text = '~' },
-      },
-    },
-  },
-
   { -- Fuzzy Finder (files, lsp, etc)
     'nvim-telescope/telescope.nvim',
     event = 'VimEnter',
@@ -609,6 +596,7 @@ require('lazy').setup({
 
       -- ... and there is more!
       --  Check out: https://github.com/echasnovski/mini.nvim
+      require('mini.comment').setup()
     end,
   },
   { -- Highlight, edit, and navigate code
@@ -633,6 +621,38 @@ require('lazy').setup({
         keymaps = {
           init_selection = 'q',
           node_incremental = 'q',
+        },
+      },
+      textobjects = {
+        select = {
+          enable = true,
+          lookahead = true,
+          keymaps = {
+            ['af'] = '@function.outer',
+            ['if'] = '@function.inner',
+            ['ac'] = '@class.outer',
+            ['ic'] = '@class.inner',
+          },
+        },
+        move = {
+          enable = true,
+          set_jumps = true, -- whether to set jumps in the jumplist
+          goto_next_start = {
+            [']m'] = '@function.outer',
+            [']]'] = '@class.outer',
+          },
+          goto_next_end = {
+            [']M'] = '@function.outer',
+            [']['] = '@class.outer',
+          },
+          goto_previous_start = {
+            ['[m'] = '@function.outer',
+            ['[['] = '@class.outer',
+          },
+          goto_previous_end = {
+            ['[M'] = '@function.outer',
+            ['[]'] = '@class.outer',
+          },
         },
       },
     },
@@ -692,7 +712,8 @@ require('lazy').setup({
 
   require 'config.plugins.copilot',
   require 'config.plugins.autopairs',
-  require 'config.plugins.comments',
+  require 'config.plugins.gitsigns',
+
   require 'config.plugins.gitsigns',
   require 'config.plugins.git',
   require 'config.plugins.vim-tmux-navigator',
